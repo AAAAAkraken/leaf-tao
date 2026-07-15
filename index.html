@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一叶一道</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="background">
+            <div class="ground"></div>
+        </div>
+        
+        <div class="intro-screen" id="introScreen">
+            <h1 class="title">一叶一道</h1>
+            <p class="subtitle">愿你我如叶，各有其道</p>
+            <button class="start-btn" id="startBtn">开启旅程</button>
+            <p class="hint">每一段难熬的经历，正如叶脉的一段分支。叶落后终将成为我们长成参天大树的养分。</p>
+        </div>
+
+        <div class="main-screen" id="mainScreen" style="display: none;">
+            <div class="tree">
+                <img id="treeImage" src="assets/images/bodhi_tree_4k_v5.jpg?v=6" alt="tree" onerror="this.style.display='none'; document.getElementById('treeSvg').style.display='block';" style="width: 100%; height: 100%; object-fit: cover; opacity: 1;"/>
+                <svg id="treeSvg" viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="treeGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                            <stop offset="0%" style="stop-color:#1a3020"/>
+                            <stop offset="50%" style="stop-color:#2d4a3e"/>
+                            <stop offset="100%" style="stop-color:#3d5a4e"/>
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="300" cy="180" rx="180" ry="200" fill="url(#treeGrad)"/>
+                    <ellipse cx="250" cy="150" rx="80" ry="100" fill="#2d4a3e"/>
+                    <ellipse cx="350" cy="150" rx="70" ry="90" fill="#3d5a4e"/>
+                    <ellipse cx="300" cy="220" rx="90" ry="110" fill="#2d4a3e"/>
+                    <path d="M300 700 L300 550 L280 545 L250 480 L270 475 L240 400 L260 395 L220 320 L240 315" stroke="#4a3520" stroke-width="12" fill="none" stroke-linecap="round"/>
+                    <path d="M300 550 L320 545 L350 480 L330 475 L360 400 L340 395 L380 320 L360 315" stroke="#4a3520" stroke-width="10" fill="none" stroke-linecap="round"/>
+                    <path d="M300 600 L290 595 L270 550" stroke="#3d2a18" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <path d="M300 650 L310 645 L330 600" stroke="#3d2a18" stroke-width="5" fill="none" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="leaves-container" id="leavesContainer"></div>
+            
+            <div class="camera-overlay" id="cameraOverlay">
+                <video id="video" autoplay playsinline></video>
+                <canvas id="canvas" style="display: none;"></canvas>
+            </div>
+            
+            <div class="hand-indicator" id="handIndicator"></div>
+
+            <div class="leaf-popup" id="leafPopup" style="display: none;">
+                <div class="leaf-card">
+                    <div class="leaf-shape" id="leafShape"></div>
+                    <div class="leaf-content">
+                        <p class="leaf-text" id="leafText"></p>
+                        <p class="leaf-author" id="leafAuthor"></p>
+                    </div>
+                    <button class="close-btn" id="closeBtn">让它归于土地</button>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="control-btn" id="resetBtn">扬起落叶</button>
+                <button class="control-btn" id="toggleCameraBtn">切换摄像头</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>别怕，来捡起属于你的叶子吧，看看这次的脉络会指向何方。</p>
+        </div>
+    </div>
+
+    <script src="hands.min.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
